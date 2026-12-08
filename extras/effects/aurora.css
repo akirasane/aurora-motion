@@ -1,0 +1,147 @@
+/* Aurora Motion effects. Optional: needs a custom CSS loader extension. */
+:root {
+  --au-teal: #4fe3c1;
+  --au-violet: #8b7bff;
+  --au-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Drifting ambient glow over the editor */
+.monaco-workbench .part.editor .editor-instance .monaco-editor .overflow-guard::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(79, 227, 193, .17), transparent 42%),
+    radial-gradient(circle at 18% 84%, rgba(139, 123, 255, .17), transparent 44%);
+  animation: au-drift 14s steps(140) infinite alternate;
+  will-change: transform;
+}
+
+/* Active tab: line grows from the center and glows */
+.monaco-workbench .tabs-container > .tab.active > .tab-border-top-container {
+  box-shadow: 0 0 14px 1px var(--au-teal);
+  animation: au-ink .45s var(--au-ease) both;
+}
+.monaco-workbench .tabs-container > .tab {
+  transition: background-color .2s, color .2s;
+}
+
+/* Glowing cursor and current line */
+.monaco-editor .cursors-layer > .cursor {
+  box-shadow: 0 0 10px 1px var(--au-teal), -6px 0 14px 0 rgba(79, 227, 193, .7);
+}
+.monaco-editor .view-overlays .current-line {
+  box-shadow: inset 0 0 40px -18px var(--au-teal);
+}
+
+/* Code fades up when an editor is first created */
+.monaco-editor .lines-content > .view-lines {
+  animation: au-rise .5s var(--au-ease) both;
+}
+
+/* Command palette: drop in with glass blur */
+.monaco-workbench .quick-input-widget,
+.quick-input-widget {
+  background-color: rgba(18, 24, 36, .82) !important;
+  backdrop-filter: blur(10px);
+  border-radius: 14px !important;
+  animation: au-drop .35s cubic-bezier(.2, .9, .25, 1.15) both;
+}
+
+/* Soft entrance for suggestions, hovers, menus and notifications */
+.monaco-editor .suggest-widget,
+.monaco-hover,
+.context-view .monaco-menu-container,
+.notification-toast {
+  border-radius: 10px;
+  animation: au-rise .22s var(--au-ease) both;
+}
+
+.monaco-list-row {
+  transition: background-color .15s;
+}
+
+/* Status bar light sweep */
+.monaco-workbench .part.statusbar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--au-teal), var(--au-violet), transparent) no-repeat;
+  animation: au-sweep 5s steps(150) infinite;
+  will-change: transform;
+}
+
+@keyframes au-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-6%, 5%) scale(1.12); } }
+@keyframes au-ink { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes au-drop { from { opacity: 0; translate: 0 -14px; scale: .96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes au-rise { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@keyframes au-sweep { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
+
+/* ---------- Extra motion ---------- */
+
+/* Activity bar: icons lift, active marker breathes */
+.monaco-workbench .activitybar .action-item .action-label { transition: translate .25s var(--au-ease), filter .25s; }
+.monaco-workbench .activitybar .action-item:hover .action-label { translate: 0 -2px; filter: drop-shadow(0 0 6px var(--au-teal)); }
+.monaco-workbench .activitybar .action-item.checked .active-item-indicator::before { box-shadow: 0 0 12px 2px rgba(79, 227, 193, .85); animation: au-breathe 2.6s steps(16) infinite alternate; }
+
+/* Lists and explorer: rows nudge right on hover, selection glows */
+.monaco-list-row .monaco-tl-contents { transition: translate .2s var(--au-ease); }
+.monaco-list-row:hover .monaco-tl-contents { translate: 3px 0; }
+.monaco-list-row.selected { box-shadow: inset 2px 0 0 var(--au-teal), inset 24px 0 24px -22px var(--au-teal); }
+
+/* Find widget and dialogs */
+.monaco-editor .find-widget.visible { animation: au-slide .3s var(--au-ease) both; }
+.monaco-dialog-box { border-radius: 14px; animation: au-drop .35s var(--au-ease) both; }
+
+/* Matching brackets and current find result pulse */
+.monaco-editor .bracket-match::after,
+.monaco-editor .currentFindMatch::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: 0 0 12px 2px rgba(79, 227, 193, .85); animation: au-breathe .9s steps(10) infinite alternate; }
+.monaco-editor .currentFindMatch::after { box-shadow: 0 0 12px 2px rgba(255, 179, 138, .9); animation-duration: .7s; }
+
+/* Buttons, tabs and scrollbars */
+.monaco-button { transition: box-shadow .25s, translate .25s var(--au-ease); }
+.monaco-button:hover { translate: 0 -1px; box-shadow: 0 4px 16px -4px var(--au-teal); }
+.monaco-workbench .tabs-container > .tab:not(.active):hover { box-shadow: inset 0 -2px 0 rgba(139, 123, 255, .7); }
+.monaco-scrollable-element > .scrollbar > .slider { border-radius: 8px; transition: background-color .25s; }
+
+/* Notification badges breathe */
+.monaco-workbench .activitybar .badge .badge-content::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 10px 2px rgba(139, 123, 255, .9); animation: au-breathe 1.2s steps(10) infinite alternate; }
+
+/* Progress bar: flowing aurora */
+.monaco-progress-container .progress-bit {
+  background: linear-gradient(90deg, var(--au-teal), var(--au-violet), var(--au-teal)) !important;
+  background-size: 200% 100% !important;
+  box-shadow: 0 0 8px var(--au-teal);
+}
+
+@keyframes au-breathe { from { opacity: .25; } to { opacity: 1; } }
+@keyframes au-slide { from { opacity: 0; translate: 24px 0; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- Aurora logo ---------- */
+.monaco-workbench .part.editor .editor-group-watermark .letterpress,
+.monaco-workbench .part-grid-slot-watermark {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9Jy0yOCAtMjggMTU2IDE1Nicgd2lkdGg9JzI1NicgaGVpZ2h0PScyNTYnPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0nZycgeDE9JzAnIHkxPScxJyB4Mj0nMScgeTI9JzAnPjxzdG9wIG9mZnNldD0nMCcgc3RvcC1jb2xvcj0nIzhiN2JmZicvPjxzdG9wIG9mZnNldD0nLjU1JyBzdG9wLWNvbG9yPScjNmFhZWYwJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjNGZlM2MxJy8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9J2gnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmZmYnIHN0b3Atb3BhY2l0eT0nLjMyJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjZmZmJyBzdG9wLW9wYWNpdHk9JzAnLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9J2InIHg9Jy01MCUnIHk9Jy01MCUnIHdpZHRoPScyMDAlJyBoZWlnaHQ9JzIwMCUnPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249JzYnLz48L2ZpbHRlcj48Y2xpcFBhdGggaWQ9J2MnPjxwYXRoIGQ9J003MC45IDk5LjNjMS42LjYgMy40LjYgNS0uMmwyMC42LTkuOWMyLjEtMSAzLjUtMy4yIDMuNS01LjZWMTYuNGMwLTIuNC0xLjQtNC42LTMuNS01LjZMNzUuOS45Yy0yLjEtMS00LjYtLjgtNi40LjYtLjMuMi0uNS40LS44LjZMMjkuMyAzOCAxMi4yIDI1Yy0xLjYtMS4yLTMuOC0xLjEtNS4zLjJsLTUuNSA1Yy0xLjggMS43LTEuOCA0LjUgMCA2LjJMMTYuMiA1MCAxLjQgNjMuNmMtMS44IDEuNy0xLjggNC41IDAgNi4ybDUuNSA1YzEuNSAxLjMgMy43IDEuNCA1LjMuMkwyOS4zIDYybDM5LjQgMzUuOWMuNi42IDEuNCAxLjEgMi4yIDEuNHpNNzUgMjcuMyA0NS4xIDUwIDc1IDcyLjd6JyBjbGlwLXJ1bGU9J2V2ZW5vZGQnLz48L2NsaXBQYXRoPjwvZGVmcz48cmVjdCB4PSctMjgnIHk9Jy0yOCcgd2lkdGg9JzE1NicgaGVpZ2h0PScxNTYnIHJ4PSczNScgZmlsbD0nIzBiMGUxNCcvPjxwYXRoIGQ9J003MC45IDk5LjNjMS42LjYgMy40LjYgNS0uMmwyMC42LTkuOWMyLjEtMSAzLjUtMy4yIDMuNS01LjZWMTYuNGMwLTIuNC0xLjQtNC42LTMuNS01LjZMNzUuOS45Yy0yLjEtMS00LjYtLjgtNi40LjYtLjMuMi0uNS40LS44LjZMMjkuMyAzOCAxMi4yIDI1Yy0xLjYtMS4yLTMuOC0xLjEtNS4zLjJsLTUuNSA1Yy0xLjggMS43LTEuOCA0LjUgMCA2LjJMMTYuMiA1MCAxLjQgNjMuNmMtMS44IDEuNy0xLjggNC41IDAgNi4ybDUuNSA1YzEuNSAxLjMgMy43IDEuNCA1LjMuMkwyOS4zIDYybDM5LjQgMzUuOWMuNi42IDEuNCAxLjEgMi4yIDEuNHpNNzUgMjcuMyA0NS4xIDUwIDc1IDcyLjd6JyBmaWxsPSd1cmwoI2cpJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnIGZpbHRlcj0ndXJsKCNiKScgb3BhY2l0eT0nLjY1Jy8+PHBhdGggZD0nTTcwLjkgOTkuM2MxLjYuNiAzLjQuNiA1LS4ybDIwLjYtOS45YzIuMS0xIDMuNS0zLjIgMy41LTUuNlYxNi40YzAtMi40LTEuNC00LjYtMy41LTUuNkw3NS45LjljLTIuMS0xLTQuNi0uOC02LjQuNi0uMy4yLS41LjQtLjguNkwyOS4zIDM4IDEyLjIgMjVjLTEuNi0xLjItMy44LTEuMS01LjMuMmwtNS41IDVjLTEuOCAxLjctMS44IDQuNSAwIDYuMkwxNi4yIDUwIDEuNCA2My42Yy0xLjggMS43LTEuOCA0LjUgMCA2LjJsNS41IDVjMS41IDEuMyAzLjcgMS40IDUuMy4yTDI5LjMgNjJsMzkuNCAzNS45Yy42LjYgMS40IDEuMSAyLjIgMS40ek03NSAyNy4zIDQ1LjEgNTAgNzUgNzIuN3onIGZpbGw9J3VybCgjZyknIGZpbGwtcnVsZT0nZXZlbm9kZCcvPjxnIGNsaXAtcGF0aD0ndXJsKCNjKSc+PHBhdGggZD0nTTc1IDAgMTAwIDEyVjg4TDc1IDEwMFonIGZpbGw9J3VybCgjaCknLz48L2c+PC9zdmc+") !important;
+  filter: drop-shadow(0 0 20px rgba(79, 227, 193, .4));
+  animation: au-float 5s ease-in-out infinite;
+  will-change: translate;
+}
+.monaco-workbench .part.titlebar .window-appicon:not(.codicon) {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9Jy0yOCAtMjggMTU2IDE1Nicgd2lkdGg9JzI1NicgaGVpZ2h0PScyNTYnPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0nZycgeDE9JzAnIHkxPScxJyB4Mj0nMScgeTI9JzAnPjxzdG9wIG9mZnNldD0nMCcgc3RvcC1jb2xvcj0nIzhiN2JmZicvPjxzdG9wIG9mZnNldD0nLjU1JyBzdG9wLWNvbG9yPScjNmFhZWYwJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjNGZlM2MxJy8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9J2gnIHgxPScwJyB5MT0nMCcgeDI9JzAnIHkyPScxJz48c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyNmZmYnIHN0b3Atb3BhY2l0eT0nLjMyJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjZmZmJyBzdG9wLW9wYWNpdHk9JzAnLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9J2InIHg9Jy01MCUnIHk9Jy01MCUnIHdpZHRoPScyMDAlJyBoZWlnaHQ9JzIwMCUnPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249JzYnLz48L2ZpbHRlcj48Y2xpcFBhdGggaWQ9J2MnPjxwYXRoIGQ9J003MC45IDk5LjNjMS42LjYgMy40LjYgNS0uMmwyMC42LTkuOWMyLjEtMSAzLjUtMy4yIDMuNS01LjZWMTYuNGMwLTIuNC0xLjQtNC42LTMuNS01LjZMNzUuOS45Yy0yLjEtMS00LjYtLjgtNi40LjYtLjMuMi0uNS40LS44LjZMMjkuMyAzOCAxMi4yIDI1Yy0xLjYtMS4yLTMuOC0xLjEtNS4zLjJsLTUuNSA1Yy0xLjggMS43LTEuOCA0LjUgMCA2LjJMMTYuMiA1MCAxLjQgNjMuNmMtMS44IDEuNy0xLjggNC41IDAgNi4ybDUuNSA1YzEuNSAxLjMgMy43IDEuNCA1LjMuMkwyOS4zIDYybDM5LjQgMzUuOWMuNi42IDEuNCAxLjEgMi4yIDEuNHpNNzUgMjcuMyA0NS4xIDUwIDc1IDcyLjd6JyBjbGlwLXJ1bGU9J2V2ZW5vZGQnLz48L2NsaXBQYXRoPjwvZGVmcz48cmVjdCB4PSctMjgnIHk9Jy0yOCcgd2lkdGg9JzE1NicgaGVpZ2h0PScxNTYnIHJ4PSczNScgZmlsbD0nIzBiMGUxNCcvPjxwYXRoIGQ9J003MC45IDk5LjNjMS42LjYgMy40LjYgNS0uMmwyMC42LTkuOWMyLjEtMSAzLjUtMy4yIDMuNS01LjZWMTYuNGMwLTIuNC0xLjQtNC42LTMuNS01LjZMNzUuOS45Yy0yLjEtMS00LjYtLjgtNi40LjYtLjMuMi0uNS40LS44LjZMMjkuMyAzOCAxMi4yIDI1Yy0xLjYtMS4yLTMuOC0xLjEtNS4zLjJsLTUuNSA1Yy0xLjggMS43LTEuOCA0LjUgMCA2LjJMMTYuMiA1MCAxLjQgNjMuNmMtMS44IDEuNy0xLjggNC41IDAgNi4ybDUuNSA1YzEuNSAxLjMgMy43IDEuNCA1LjMuMkwyOS4zIDYybDM5LjQgMzUuOWMuNi42IDEuNCAxLjEgMi4yIDEuNHpNNzUgMjcuMyA0NS4xIDUwIDc1IDcyLjd6JyBmaWxsPSd1cmwoI2cpJyBmaWxsLXJ1bGU9J2V2ZW5vZGQnIGZpbHRlcj0ndXJsKCNiKScgb3BhY2l0eT0nLjY1Jy8+PHBhdGggZD0nTTcwLjkgOTkuM2MxLjYuNiAzLjQuNiA1LS4ybDIwLjYtOS45YzIuMS0xIDMuNS0zLjIgMy41LTUuNlYxNi40YzAtMi40LTEuNC00LjYtMy41LTUuNkw3NS45LjljLTIuMS0xLTQuNi0uOC02LjQuNi0uMy4yLS41LjQtLjguNkwyOS4zIDM4IDEyLjIgMjVjLTEuNi0xLjItMy44LTEuMS01LjMuMmwtNS41IDVjLTEuOCAxLjctMS44IDQuNSAwIDYuMkwxNi4yIDUwIDEuNCA2My42Yy0xLjggMS43LTEuOCA0LjUgMCA2LjJsNS41IDVjMS41IDEuMyAzLjcgMS40IDUuMy4yTDI5LjMgNjJsMzkuNCAzNS45Yy42LjYgMS40IDEuMSAyLjIgMS40ek03NSAyNy4zIDQ1LjEgNTAgNzUgNzIuN3onIGZpbGw9J3VybCgjZyknIGZpbGwtcnVsZT0nZXZlbm9kZCcvPjxnIGNsaXAtcGF0aD0ndXJsKCNjKSc+PHBhdGggZD0nTTc1IDAgMTAwIDEyVjg4TDc1IDEwMFonIGZpbGw9J3VybCgjaCknLz48L2c+PC9zdmc+") !important;
+  background-size: 20px !important;
+}
+@keyframes au-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .monaco-workbench *,
+  .monaco-workbench *::before,
+  .monaco-workbench *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .monaco-workbench .part.statusbar::after { display: none; }
+}

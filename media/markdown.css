@@ -1,0 +1,68 @@
+body[data-vscode-theme-name="Aurora Motion"] {
+  background-color: #0b0e14 !important;
+  &::before { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(circle at 90% 0%, rgba(79, 227, 193, .10), transparent 40%), radial-gradient(circle at 0% 100%, rgba(139, 123, 255, .10), transparent 45%); }
+  color: #d6deeb !important;
+  line-height: 1.7;
+  animation: au-md-in .5s cubic-bezier(.2, .8, .2, 1) both;
+
+  h1, h2, h3, h4, h5, h6 { color: #d6deeb !important; letter-spacing: -.01em; border-color: #1c2433 !important; }
+  h1 { color: #4fe3c1 !important; text-shadow: 0 0 24px rgba(79, 227, 193, .35); }
+  h2 { position: relative; padding-bottom: .35em; }
+  h2::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 72px; height: 2px; background: linear-gradient(90deg, #4fe3c1, #8b7bff); box-shadow: 0 0 10px #4fe3c1; transform-origin: left; animation: au-md-ink .8s cubic-bezier(.2, .8, .2, 1) both; }
+  h3 { color: #7cc7ff !important; }
+  a { color: #7cc7ff !important; text-decoration: none; transition: color .2s, text-shadow .2s; }
+  a:hover { color: #4fe3c1 !important; text-shadow: 0 0 10px rgba(79, 227, 193, .6); }
+  strong { color: #ffb38a; }
+  em { color: #c2b8ff; }
+  li::marker { color: #8b7bff; }
+  hr { height: 1px; border: 0; background: linear-gradient(90deg, transparent, #4fe3c1, #8b7bff, transparent) !important; }
+
+  blockquote { color: #9aa7c0 !important; background: rgba(139, 123, 255, .08) !important; border-color: #8b7bff !important; border-radius: 0 10px 10px 0; }
+
+  :not(pre) > code { color: #8fe3a8 !important; background: #121824 !important; border-radius: 5px; padding: 2px 6px; }
+  pre { background: #0e121b !important; color: #d6deeb !important; border: 1px solid #1c2433 !important; border-radius: 12px !important; transition: border-color .25s, box-shadow .25s; }
+  pre:hover { border-color: rgba(79, 227, 193, .5) !important; box-shadow: 0 8px 30px -12px rgba(79, 227, 193, .35); }
+  pre code { background: transparent !important; color: #d6deeb !important; }
+
+  .hljs-comment, .hljs-quote, .token.comment { color: #6f7c99 !important; font-style: italic; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-name, .token.keyword, .token.tag, .token.boolean { color: #a99bff !important; }
+  .hljs-string, .hljs-regexp, .token.string, .token.attr-value { color: #8fe3a8 !important; }
+  .hljs-title, .hljs-section, .hljs-attribute, .token.function, .token.attr-name { color: #4fe3c1 !important; }
+  .hljs-type, .hljs-built_in, .hljs-class, .hljs-attr, .token.class-name, .token.builtin, .token.property { color: #7cc7ff !important; }
+  .hljs-number, .hljs-symbol, .token.number, .token.constant { color: #ffb38a !important; }
+  .token.operator, .token.punctuation { color: #8f9bb3 !important; background: transparent !important; }
+
+  table { border-collapse: collapse; }
+  table th { background: #121824 !important; color: #4fe3c1 !important; }
+  table td, table th { border-color: #1c2433 !important; }
+  table tr { background: transparent !important; }
+  table tbody tr { transition: background-color .2s; }
+  table tbody tr:hover { background: rgba(79, 227, 193, .07) !important; }
+
+  img { border-radius: 10px; }
+  ::selection { background: rgba(139, 123, 255, .35); }
+
+  /* Mermaid diagrams */
+  .mermaid svg {
+    animation: au-md-in .8s ease both;
+    .node rect, .node circle, .node ellipse, .node polygon, .node path, rect.actor, .classGroup rect, .statediagram-state rect, .er.entityBox { fill: #121824 !important; stroke: #4fe3c1 !important; stroke-width: 1.5px !important; transition: filter .25s; }
+    .node rect, rect.actor { rx: 10px; ry: 10px; }
+    .node:hover rect, .node:hover circle, .node:hover ellipse, .node:hover polygon, .node:hover path { filter: drop-shadow(0 0 8px #4fe3c1); }
+    .cluster rect { fill: rgba(139, 123, 255, .08) !important; stroke: #8b7bff !important; rx: 12px; ry: 12px; }
+    text, tspan, .messageText, .loopText, .titleText { fill: #d6deeb !important; }
+    .nodeLabel, .edgeLabel, .cluster-label span, foreignObject div, foreignObject span, foreignObject p { color: #d6deeb !important; }
+    .edgeLabel, .edgeLabel p { background: #0e121b !important; }
+    .edgeLabel rect, .labelBox { fill: #0e121b !important; stroke: #1c2433 !important; }
+    .flowchart-link, .transition, .relation, .messageLine0, .messageLine1, .relationshipLine { stroke: #8b7bff !important; fill: none !important; }
+    .flowchart-link:not(.edge-pattern-dotted):not(.edge-pattern-dashed), .messageLine0 { stroke-dasharray: 8 4 !important; animation: au-md-flow .9s steps(9) infinite; }
+    marker path, .arrowheadPath, .marker { fill: #8b7bff !important; stroke: #8b7bff !important; }
+    .actor-line, .loopLine { stroke: #2a3449 !important; }
+    .note, rect.note { fill: #1a1630 !important; stroke: #8b7bff !important; }
+    .activation0, .activation1, .activation2 { fill: #16302e !important; stroke: #4fe3c1 !important; }
+  }
+}
+
+@keyframes au-md-flow { to { stroke-dashoffset: -12; } }
+@keyframes au-md-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes au-md-ink { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

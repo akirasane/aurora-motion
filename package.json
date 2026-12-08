@@ -1,0 +1,19 @@
+{
+  "name": "aurora-motion",
+  "displayName": "Aurora Motion",
+  "description": "Minimal dark theme: blue-black depth with teal and violet accents, plus an animated Markdown preview.",
+  "version": "1.0.0",
+  "publisher": "omelettesalmon",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Themes"],
+  "keywords": ["dark", "theme", "minimal", "teal", "violet", "markdown"],
+  "galleryBanner": { "color": "#0b0e14", "theme": "dark" },
+  "contributes": {
+    "markdown.previewStyles": ["./media/markdown.css"],
+    "themes": [
+      { "label": "Aurora Motion", "uiTheme": "vs-dark", "path": "./themes/aurora-color-theme.json" }
+    ]
+  }
+}
